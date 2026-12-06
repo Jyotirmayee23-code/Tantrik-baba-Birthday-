@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Birthday Surprise for Kaushal 💜</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="stars"></div>
+
+  <!-- SECTION 1: WELCOME -->
+
+  <section class="screen active" id="welcome">
+    <div class="card">
+      <p class="eyebrow">A LITTLE BIRTHDAY MAGIC ✨</p>
+      <h1>A little birthday magic awaits...</h1>
+      <p class="welcome-text">
+        Hey, Kaushal! 🪄<br><br>
+        Your favourite troublemaker has prepared something for you.
+        But obviously, you don't get the surprise that easily. 🤭
+      </p>
+      <button class="primary-btn" onclick="showScreen('quizIntro')">
+        Enter at your own risk ✨
+      </button>
+    </div>
+  </section>
+
+  <!-- SECTION 2: QUESTIONS INTRO -->
+
+  <section class="screen" id="quizIntro">
+    <div class="card">
+      <p class="eyebrow">A LITTLE TEST FOR YOU 💜</p>
+      <h1>So, my pretty boy...</h1>
+      <p class="welcome-text">
+        Let's see how you are answering my questions.
+        I've prepared some special questions for you, and each one
+        will bring you a little closer to unlocking your surprise. 🤭✨
+      </p>
+      <h3>Choose wisely! 🪄</h3>
+      <button class="primary-btn" onclick="startQuiz()">
+        Let's begin!
+      </button>
+    </div>
+  </section>
+
+  <!-- QUESTION SCREEN -->
+
+  <section class="screen" id="quizScreen">
+    <div class="card">
+      <p class="eyebrow" id="questionNumber">QUESTION 1 OF 17</p>
+      <div class="progress-track">
+        <div id="progressBar"></div>
+      </div>
+
+      <h2 id="questionText"></h2>
+      <div id="optionsArea" class="options-area"></div>
+
+      <p id="feedback" class="feedback"></p>
+
+      <button id="nextQuestionBtn" class="primary-btn hidden"
+              onclick="nextQuestion()">
+        Next Question →
+      </button>
+    </div>
+  </section>
+
+  <!-- SECTION 3: GAMES INTRO -->
+
+  <section class="screen" id="gamesIntro">
+    <div class="card">
+      <p class="eyebrow">THE ADVENTURE CONTINUES 🎮</p>
+      <h1>Ohoooo, pretty boy! 🤭</h1>
+      <p class="welcome-text">
+        Done answering my questions? Well, don't celebrate just yet!
+        Your little adventure isn't over. I've got a few more surprises
+        waiting for you. 😈✨
+      </p>
+      <h3>Let's play some games! 🎮</h3>
+      <button class="primary-btn" onclick="startGames()">
+        Start the games!
+      </button>
+    </div>
+  </section>
+
+  <!-- GAME 1: THIS OR THAT -->
+
+  <section class="screen" id="gameOne">
+    <div class="card">
+      <p class="eyebrow">GAME 1 OF 3</p>
+      <h1>THIS OR THAT 🤡</h1>
+      <p class="welcome-text">
+        Ohooo, Kaushal!<br><br>
+        Ready for some impossible decisions? I'll give you two options,
+        and you have to choose one. No escaping, no diplomatic answers,
+        and definitely no changing your choice later! 😌
+      </p>
+      <h3>Let's see how smart your decisions really are! 💜</h3>
+
+      <div id="thisOrThatArea"></div>
+      <p id="thisFeedback" class="feedback"></p>
+
+      <button id="thisNextBtn" class="primary-btn hidden"
+              onclick="nextThisQuestion()">
+        Next →
+      </button>
+    </div>
+  </section>
+
+  <!-- GAME 2: FUTURE PREDICTION -->
+
+  <section class="screen" id="gameTwo">
+    <div class="card">
+      <p class="eyebrow">GAME 2 OF 3</p>
+      <h1>Future Prediction 🔮</h1>
+      <p class="welcome-text">
+        Your future is looking mysterious today.
+        Choose a prediction card and discover what destiny has planned
+        for you. 🤭
+      </p>
+
+      <div id="predictionArea" class="prediction-grid"></div>
+      <p id="predictionResult" class="feedback"></p>
+
+      <button id="predictionNextBtn" class="primary-btn hidden"
+              onclick="showScreen('gameThree')">
+        Next Game →
+      </button>
+    </div>
+  </section>
+
+  <!-- GAME 3: WHEEL OF CHAOS -->
+
+  <section class="screen" id="gameThree">
+    <div class="card">
+      <p class="eyebrow">GAME 3 OF 3</p>
+      <h1>Wheel of Chaos 🎡</h1>
+      <p class="welcome-text">
+        One spin. One surprise. Absolutely no complaints.
+        Let's see what the wheel has chosen for you! 😂
+      </p>
+
+      <div class="wheel" id="wheel">🎡</div>
+
+      <button class="primary-btn" id="spinButton"
+              onclick="spinWheel()">
+        Spin the Wheel!
+      </button>
+
+      <p id="wheelResult" class="feedback"></p>
+
+      <button class="primary-btn hidden" id="finishGamesBtn"
+              onclick="unlockLetter()">
+        Continue to Your Birthday Celebration 🎂
+      </button>
+    </div>
+  </section>
+
+  <!-- SECTION 4: 18TH BIRTHDAY CELEBRATION -->
+
+  <section class="screen" id="cakeCelebration">
+    <div class="card celebration-card">
+
+      <div class="balloons">
+        <span>🎈</span><span>🎈</span><span>🎈</span>
+        <span>🎈</span><span>🎈</span><span>🎈</span>
+      </div>
+
+      <p class="eyebrow">A VERY SPECIAL DAY ✨</p>
+      <h1>Happy 18th Birthday, Kaushal! 🎂</h1>
+
+      <p class="welcome-text">
+        Eighteen already! Can you believe it? 🤭<br><br>
+        A new chapter, new adventures and lots of beautiful memories
+        waiting for you.<br><br>
+        Now make a birthday wish and blow your candles!
+      </p>
+
+      <div class="birthday-cake">
+        <div class="candles" id="candles"></div>
+        <div class="cake-top"></div>
+        <div class="cake-middle"></div>
+        <div class="cake-bottom"></div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <h2 id="cakeMessage">Make a wish, birthday boy! ✨</h2>
+
+      <button class="primary-btn" id="blowButton"
+              onclick="blowCandles()">
+        Blow the Candles! 💨
+      </button>
+
+      <div id="afterBlow" class="hidden">
+        <h1>18 & Fabulous! 💜</h1>
+        <p class="welcome-text">
+          May this new chapter bring you happiness, success,
+          unforgettable memories and everything your heart wishes for.
+          <br><br>
+          Keep shining, Kaushal! ✨
+        </p>
+        <button class="primary-btn" onclick="openBirthdayLetter()">
+          Open Your Birthday Letter 💌
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 5: BIRTHDAY LETTER -->
+
+  <section class="screen" id="birthdayLetter">
+    <div class="card letter-card">
+      <p class="eyebrow">SOMETHING FROM THE HEART 💜</p>
+      <h1>A Letter for Kaushal 💌</h1>
+
+      <div class="letter-content">
+        <p>Happiest Birthday, Kaushal! 🎂✨</p>
+
+        <p>
+          So, finally, it's your day! The day when the world gets one
+          more year of your existence, and I get another opportunity
+          to remind you how special you are as a person.
+        </p>
+
+        <p>
+          I hope this new year of your life brings you countless reasons
+          to smile, new adventures, exciting opportunities and the
+          courage to achieve everything you dream of.
+        </p>
+
+        <p>
+          I know you have your own little world of games, bike rides,
+          football, chess and badminton. I hope you never lose that
+          excitement for the things you love. Keep exploring, keep
+          learning, keep challenging yourself and, most importantly,
+          keep enjoying the little things.
+        </p>
+
+        <p>
+          And honestly, one thing I really appreciate is the way our
+          friendship has its own little world. From random conversations
+          and silly jokes to unexpected discussions, teasing and those
+          moments when neither of us knows what we're even talking about
+          — somehow, all of it becomes memorable.
+        </p>
+
+        <p>
+          I hope you always make time for yourself, your happiness and
+          the things that matter to you. Never feel that you have to
+          have everything figured out. Keep growing at your own pace,
+          trust your abilities and don't give up on the things you
+          genuinely want.
+        </p>
+
+        <p>
+          May you find people who understand you, moments that make you
+          genuinely happy, and opportunities that take you closer to
+          your dreams.
+        </p>
+
+        <p>
+          And yes, don't become too serious or boring after growing
+          another year older. I still expect the same random
+          conversations, ridiculous arguments and entertaining
+          nonsense from you. 😂
+        </p>
+
+        <p>
+          Thank you for being a part of my little world, Kaushal.
+          I hope this birthday becomes the beginning of a wonderful
+          year filled with happiness, success, unforgettable memories
+          and a little bit of magic.
+        </p>
+
+        <p>Once again, Happiest Birthday! 💜</p>
+
+        <p>
+          With lots of wishes, laughter and a little birthday magic,
+          <br><br>
+          Shibani ✨
+        </p>
+      </div>
+
+      <p class="final-note">Made with a little birthday magic 💜</p>
+    </div>
+  </section>
+
+  <script src="main.js"></script>
+</body>
+</html>
